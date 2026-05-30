@@ -13,7 +13,7 @@ class Solution(object):
 # Return the new length k and modify the first k elements of nums to be the unique values.
 s = Solution()
 print(s.removeDuplicates([2,2,5,6,7,7,9,12,12]))
-
+# Output - (6, [2, 5, 6, 7, 9, 12, 9, 12, 12])
 
 '''
 Use two pointers:
@@ -21,5 +21,8 @@ Use two pointers:
 i → scan array
 k → position for next unique element
 
-If current ≠ previous → move it forward.
+If current = previous → move it forward.
+If current != previous → enter into loop replce kth position index number with current position index number.
+and inc k += 1
+
 '''
