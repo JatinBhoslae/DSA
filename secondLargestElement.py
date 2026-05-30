@@ -12,7 +12,8 @@ class Solution:
     
 s = Solution()
 print(s.secondLargestElement(nums = [10,8,9,7]))
-# If the first number is largest then it never enter in the if condition 
+# If the first number is largest then it never enter in the if condition -> nums[i] != large
+# and if any second largest number is thier further in array -> nums[i] > second
 # That's why in elif first check num[i] > second 
 # Ex . nums = [10,8,9,7]
 # step 1 : large = 10
