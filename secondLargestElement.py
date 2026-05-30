@@ -10,6 +10,8 @@ class Solution:
                 second = nums[i]
         return second
     
+s = Solution()
+print(s.secondLargestElement(nums = [10,8,9,7]))
 # If the first number is largest then it never enter in the if condition 
 # That's why in elif first check num[i] > second 
 # Ex . nums = [10,8,9,7]
