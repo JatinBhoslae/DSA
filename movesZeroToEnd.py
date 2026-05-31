@@ -12,6 +12,7 @@ nums = [1,0,3,4,0,0,2,3,4]
 print(s.moveZeroes(nums))
 
 '''
+Two pointer approach
 start with k = 0
 We have to check that given number is zero or not 
 enter in the condition if the given number is not the zero 
