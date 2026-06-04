@@ -1,11 +1,12 @@
 class Solution:
     def unionArray(self,nums1, nums2):
-        return list(set(nums1) | set(nums2))
-    
+        # return (set(nums1) | set(nums2))    # {1, 2, 5, 7, 8}
+        return list(set(nums1) | set(nums2))  # [1, 2, 5, 7, 8]
+
 s = Solution()
 print(s.unionArray([1,5,8],[2,5,7,8]))
 
-# Union operates is allow only for set so that why it first convert into list to set like this set(nums1)
+# Union operates is allow only for set so that's why it first convert into list to set like this set(nums1)
 # And now we have to retuen output again in list so again we cocnvert set into list
 
 
