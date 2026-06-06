@@ -16,11 +16,14 @@ class Solution(object):
             if diff in mp:
                 return [mp[diff],i]
 
-            mp[nums[i]] = i 
+            mp[nums[i]] = i  # mp[4] = 0 , mp = {4: 0} Number 4 is present at index 0
         return []
+
+s = Solution()
+print(s.twoSum(nums=[4,6,7,3,9],target = 15))
+
 '''
 Use HashMap (value → index)
-
 For each element:
 diff = target - nums[i]
 If diff exists in map →  answer found
