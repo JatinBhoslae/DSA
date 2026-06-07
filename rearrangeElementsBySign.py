@@ -1,14 +1,14 @@
 class Solution(object):
     def rearrangeArray(self, nums):
         n = len(nums)
-        j = 0
-        k = 1
+        j = 0       # Even Index
+        k = 1       # Odd Index
         result = [0] * n
         for i in nums:
-            if i > 0:
+            if i > 0:       # Positive number
                 result[j] = i
                 j += 2
-            else:
+            else:           # Negatuve number
                 result[k] = i
                 k += 2
         return result
