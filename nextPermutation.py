@@ -21,7 +21,7 @@ class Solution(object):
 
 '''
 1. Find break point (i) i = n - 2 
-for break point check i >= 0 and nums[i] >= nums[i+1] if this is true then i-- and not then we got the breakpoint
+for break point check i >= 0 and nums[i] >= nums[i+1] if this is true then i-- and  if condition false then we got the breakpoint
 2. If exists → find next greater (j) and swap j = n - 1
 for greater number first check i >= 0 for the given array is in decreasing order and then next check
 nums[j] <= nums[i] if this is true then j-- and not then we got just higer number than nums[i]
