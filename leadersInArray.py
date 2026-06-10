@@ -9,7 +9,8 @@ class Solution(object):
                 result.insert(0,nums[i])    # Insert at the start of the array always as such all elemnts inc pointer by 1
                 max_right = nums[i]         # Change new right most element
         return result
-
+s = Solution()
+print(s.leaders(nums=[1, 2, 5, 3, 1, 2]))
 '''
 Logic
 
