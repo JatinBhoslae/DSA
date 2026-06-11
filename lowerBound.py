@@ -14,7 +14,7 @@ class Solution():
         return ans
                 
 # Lower bound means The lower bound algorithm finds the first and smallest index 
-# in a sorted array where the value at that index is greater than or equal to a given key i.e. x.
+# in a sorted array where the value at that index is greater than or equal to a given target.
 # If no such index is found, return the size of the array.
 # Lower Bound → nums[mid] >= target → Store mid → Go Left
 
