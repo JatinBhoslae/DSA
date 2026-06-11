@@ -24,10 +24,11 @@ class Solution(object):
 
 s = Solution()
 print(s.longestConsecutive(nums = [100, 4, 200, 1, 3, 2]))
-'''
-Given an array nums of n integers.
-Return the length of the longest sequence of consecutive integers. The integers in this sequence can appear in any order.
 
+# Given an array nums of n integers.
+# Return the length of the longest sequence of consecutive integers. The integers in this sequence can appear in any order.
+
+'''
 Example 1
 Input: nums = [100, 4, 200, 1, 3, 2]
 Output: 4
