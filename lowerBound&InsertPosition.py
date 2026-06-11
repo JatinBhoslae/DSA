@@ -1,17 +1,17 @@
 class Solution():
     def lowerBound(self, nums, target):
-        ans = len(nums)
+        n = len(nums)
         low = 0
-        high = ans - 1
+        high = n - 1
         while low <= high :
             mid = (low + high) // 2
             if nums[mid] >= target:
                 high = mid - 1
-                ans = mid
+                n = mid
             else:
                 low = mid + 1
                 
-        return ans
+        return n
 
 
 # Insert Search Position in this if we get target then return the target if not find then tell to exact position where target is fit array 
