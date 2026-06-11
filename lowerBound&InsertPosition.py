@@ -12,7 +12,10 @@ class Solution():
                 low = mid + 1
                 
         return ans
-                
+
+
+# Insert Search Position in this if we get target then return the target if not find then tell to exact position where target is fit array 
+# whicg does not disturb array sort   
 # Lower bound means The lower bound algorithm finds the first and smallest index 
 # in a sorted array where the value at that index is greater than or equal to a given target.
 # If no such index is found, return the size of the array.
