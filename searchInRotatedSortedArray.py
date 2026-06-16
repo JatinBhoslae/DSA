@@ -9,16 +9,19 @@ class Solution():
             mid = (low + high) // 2
             if nums[mid] == target:
                 return mid
+            
+            # left half is sorted
             elif nums[low] <= nums[mid]:
                 if nums[low] <= target < nums[mid]:
                     high = mid - 1
                 else :
                     low = mid + 1
+            # right half is sorted
             else:
-                if nums[low] <= target <= nums[mid]:
-                    high = mid - 1
+                if nums[mid] < target <= nums[high]:
+                    low = mid + 1
                 else:
-                    low = mid + 1 
+                    high = mid - 1 
                     
             
         return -1
@@ -40,7 +43,6 @@ Whole array sorted
         No  -> go right --> low = low + 1
 
 3. Right sorted? 
-    Yes -> target in right? --> nums[mid] < target <= nums[high]  # We can also check target in left same like step 2
-        Yes -> go right --> low = low + 1
+    Yes -> target in right? --> nums[mid] < target <= nums[high]   
         No  -> go left --> high = mid - 1
 '''
