@@ -16,6 +16,7 @@ print(s.singleNumber(nums = [4, 1, 2, 1, 2]))
 
 
 # By using Time Complexity of O(logn)
+# But array is required sorted 
 class Solution(object):
     def singleNonDuplicate(self, nums):
         low = 0
