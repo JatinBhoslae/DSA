@@ -39,7 +39,7 @@ class Solution(object):
 
 class Solution(object):
     def findKthPositive(self, arr, k):
- 
+
         low = 0
         high = len(arr)
 
@@ -50,6 +50,5 @@ class Solution(object):
             else:
                 high = mid
         return low + k
-    
-# Time Complexity of O(logn)
 
+# Time Complexity of O(logn)
