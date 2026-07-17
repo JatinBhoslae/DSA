@@ -1,10 +1,5 @@
 class Solution(object):
     def findKthPositive(self, arr, k):
-        """
-        :type arr: List[int]
-        :type k: int
-        :rtype: int
-        """
         j = 0
         missing = []
         for i in range(1,max(arr)):
