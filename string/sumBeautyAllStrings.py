@@ -4,26 +4,26 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        result = 0      # result is use to cal sum of total beauty
+        result = 0                  # result is use to cal sum of total beauty
         for i in range(len(s)):     # for i in range(len(s)):
             freq = [0] * 26         # Create a frequency array, 26 lowercase English letters --> [0, 0, 0, 0, ..., 0]  --> reset freq
-            # index 0 → a
-            # index 1 → b
-            # index 2 → c
-            # ...
-            # index 25 → z
+                                    # index 0 → a
+                                    # index 1 → b
+                                    # index 2 → c
+                                    # ...
+                                    # index 25 → z
             ##### freq = {} # By using hashmap
             for j in range(i,len(s)):   # j moves from the starting index toward the end --> Expand Substring
                 freq[ord(s[j]) - ord('a')] += 1 
-                # ord('c') - ord('a')
-                # = 99 - 97
-                # = 2.   --> so, freq of 2 is inc by 1
-                ##### freq[s[j]] = freq.get(s[j], 0) + 1
+                                        # ord('c') - ord('a')
+                                        # = 99 - 97
+                                        # = 2.   --> so, freq of 2 is inc by 1
+                                        ##### freq[s[j]] = freq.get(s[j], 0) + 1
                 # if s[j] in freq:
                     # freq[s[j]] += 1
                 # else:
                     # freq[s[j]] = 1
-                maximum = max(freq)     # count maximum freq
+                maximum = max(freq)                         # count maximum freq
                 minimum = min(x for x in freq if x > 0 )    # count minimum freq but it must grater than 0
                 # maximum = max(freq.values())
                 # minimum = min(freq.values())
