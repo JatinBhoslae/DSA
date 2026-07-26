@@ -2,6 +2,7 @@ class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val      # Store the value of the node
         self.next = next    # Store the reference to the next node
+        
 class Solution(object):
     def lengthfLinkedList(self, head):
         length = 0                  # Used to count the number of nodes
