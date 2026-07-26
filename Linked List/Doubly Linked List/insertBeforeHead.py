@@ -21,7 +21,7 @@ for value in values:
     current.next.prev = current         # The new node points back to the current node
     current = current.next              # Move current to the new node
 
-# Insert 5 before the head
+# Insert a node before the head
 s = Solution()
 head = s.InsertNodeBeforeHead(head,5)
 
