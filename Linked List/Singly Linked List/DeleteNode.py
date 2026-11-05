@@ -75,3 +75,33 @@ class Solution:
             curr = curr.next        
         curr.next = None                # Just by writing "curr.next = None"
         return head
+
+# -----------------------------------
+#* Deletion of the Kth element of Linked List
+# -----------------------------------
+
+# Definition of singly linked list:
+# class ListNode:
+#     def __init__(self, x=0, next=None):
+#         self.data = x
+#         self.next = next
+
+class Solution:
+    def deleteKthNode(self, head, k):
+        
+        if head == None or k <=0:       # If LL is empty i.e head is none or k is equal to 0 or less than , simply return head 
+            return head
+
+        if k == 1 :                     # If k = 1, means wants to remove first element just move head as "head = head.next"
+            return head.next
+
+        count = 1                       # Start count with 1 cz we already checked k is not equal to 1
+        curr = head
+
+        while curr.next :               # When k is greater than 1 and we are stopping before the kth element
+            count += 1                  # Inc count when next node present in the LL
+            if count == k :             # Check count is equal to k
+                curr.next = curr.next.next  # If yes, then simply just move curr.next to curr.next.next
+                break                   # Break the loop if we already delete kth element no need to unecessary traverse whole LL
+            curr = curr.next           
+        return head
