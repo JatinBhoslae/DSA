@@ -11,7 +11,17 @@ class Solution(object):
         newNode.next = head                     # Connect the new node to the current head
         return newNode
 
-
+class Solution(object):
+    def insertAfterNode(self,head,val,node):    # Insert a new node after the given node of the linked list
+        curr = head
+        while curr :
+            if curr.val == node :
+                newNode = ListNode(val)
+                newNode.next = curr.next
+                curr.next = newNode
+                return "success"
+            curr = curr.next
+        return "Failure"
 # --------------------------------------------------
 # Method 1: Creating nodes directly using .next
 # --------------------------------------------------

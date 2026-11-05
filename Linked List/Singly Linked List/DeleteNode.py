@@ -50,3 +50,28 @@ print("None")
 # 4.Skip the target node: current.next = current.next.next.
 # 5.Move forward: current = current.next and continue searching.
 # 6.If the value is not found, return the original head.
+
+
+# -----------------------------------
+#* Deletion of tail of Linked List
+# -----------------------------------
+
+
+# Definition of singly linked list:
+# class ListNode:
+#     def __init__(self, x=0, next=None):
+#         self.data = x
+#         self.next = next
+
+class Solution:
+    def deleteTail(self, head):
+        
+        if head == None or head.next == None:       # Check the input LL in contain only 1 or 0 node
+            return None
+
+        curr = head
+
+        while curr.next.next :          # Stop before the tail so we can easily disconnect last node
+            curr = curr.next        
+        curr.next = None                # Just by writing "curr.next = None"
+        return head
