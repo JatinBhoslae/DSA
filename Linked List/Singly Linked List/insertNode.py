@@ -47,6 +47,72 @@ class Solution:
         return head 
 
 # --------------------------------------------------
+# Insertion before the value X in Linked List
+# --------------------------------------------------
+
+# Definition of singly linked list:
+# class ListNode:
+#     def __init__(self, x=0, next=None):
+#         self.data = x
+#         self.next = next
+
+class Solution:
+    def insertBeforeX(self, head, X, val):
+        newNode = ListNode(val)
+
+        if head is None:                # When Linked List is empty return head directly cz X is not preent 
+            return head
+
+        if head.data == X:              # If head contains X value then insert newNode at the begging
+            newNode.next = head
+            head = newNode
+            return head 
+
+        curr = head                     # If node present in other location 
+        while curr.next:
+            if curr.next.data == X:     # Check next node data is X
+                newNode.next = curr.next
+                curr.next = newNode
+                break                   # Break the loop cz we insert the newNode beg of X
+            curr = curr.next
+        return head
+
+# --------------------------------------------------
+# Insertion at the Kth position of Linked List
+# --------------------------------------------------
+
+# Definition of singly linked list:
+# class ListNode:
+#     def __init__(self, x=0, next=None):
+#         self.data = x
+#         self.next = next
+
+class Solution:
+    def insertAtKthPosition(self, head, X, k):
+
+        if k <=0:               # Invalid input when k is less than or equal to zero
+            return head
+
+        newNode = ListNode(X)
+        
+        if k == 1:              # When k = 1, then we have to insert newNode at the beggning
+            newNode.next = head
+            return newNode
+        
+        count = 1
+        curr = head 
+
+        while curr:             # When k is greter than 1
+            if count == k - 1:  # We are comparing "count == k -1" cz if they say insert node at the end means k will given --> "lengt of LL + 1"
+                newNode.next = curr.next
+                curr.next = newNode
+                break
+            curr = curr.next
+            count += 1          # We are checking in while just only curr is True ? that's why we move at last count increment
+        return head
+    
+    
+# --------------------------------------------------
 # Method 1: Creating nodes directly using .next
 # --------------------------------------------------
 
