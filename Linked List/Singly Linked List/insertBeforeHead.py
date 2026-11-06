@@ -4,6 +4,9 @@ class ListNode:
         self.val = val      # Store the value of the node
         self.next = next    # Store the reference to the next node
 
+# --------------------------------------------------
+# Insert a new node at the beginning of the linked list
+# --------------------------------------------------
 
 class Solution(object):
     def insertAtHead(self, head, val):          # Insert a new node at the beginning of the linked list
@@ -11,6 +14,9 @@ class Solution(object):
         newNode.next = head                     # Connect the new node to the current head
         return newNode
 
+# ---------------------------------------------------------
+# Insert a new node after the given node of the linked list
+# ---------------------------------------------------------
 class Solution(object):
     def insertAfterNode(self,head,val,node):    # Insert a new node after the given node of the linked list
         curr = head
@@ -22,6 +28,24 @@ class Solution(object):
                 return "success"
             curr = curr.next
         return "Failure"
+
+# --------------------------------------------------
+# Insertion at the tail of Linked List
+# --------------------------------------------------
+
+class Solution:
+    def insertAtTail(self, head, val):          # Insert at the tail of Linked List
+        if head == None:                        # If Linked List is empty
+            newNode = ListNode(val)
+            head = newNode
+            return head
+        curr = head                             # If the Linked List is not empty
+        while curr.next :                       # First reach to the last node of LL
+            curr = curr.next
+        newNode = ListNode(val)                 # Simply create newNode and give value 
+        curr.next = newNode                     # and final assign newNode address to the curr.next
+        return head 
+
 # --------------------------------------------------
 # Method 1: Creating nodes directly using .next
 # --------------------------------------------------
