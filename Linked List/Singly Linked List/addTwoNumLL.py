@@ -47,6 +47,11 @@ class Solution1(object):
 # =====================================================================
 # Approach 2: Elementary Math with Carry & Dummy Node (Optimal)
 # =====================================================================
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
 class Solution(object):
     def addTwoNumbers(self, l1, l2):
         dummy = ListNode(0)            # Dummy head to easily return the result list
@@ -54,9 +59,15 @@ class Solution(object):
         carry = 0                      # Initialize carry to 0
 
         while l1 or l2 or carry:       # Continue while there are digits to add or a leftover carry
-            val1 = l1.val if l1 else 0 # Extract digit from l1 (0 if l1 has reached the end)
-            val2 = l2.val if l2 else 0 # Extract digit from l2 (0 if l2 has reached the end)
-
+            if l1:
+                val1 = l1.val          # Extract digit from l1 
+            else:
+                val1 = 0               #(0 if l1 has reached the end)
+            if l2:
+                val2 = l2.val          # Extract digit from l2 
+            else:
+                val2 = 0               #(0 if l2 has reached the end)
+                
             total = val1 + val2 + carry      # Add digits from both lists along with the carry
             carry = total // 10              # New carry for the next column (e.g. 15 // 10 = 1)
             curr.next = ListNode(total % 10) # Single digit to store in current node (e.g. 15 % 10 = 5)
