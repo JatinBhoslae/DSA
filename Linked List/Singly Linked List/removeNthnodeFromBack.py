@@ -1,3 +1,7 @@
+#-----------------------------------------------
+#? TWO PASS APPROCH
+# ----------------------------------------------
+
 # Definition for singly-linked list.
 # class ListNode(object):
 #     def __init__(self, val=0, next=None):
@@ -31,6 +35,40 @@ class Solution(object):
 # 1. First pass: Calculate the total length.
 # 2. Second pass: Find the node just before the node to delete and update its next pointer.
 
+#-----------------------------------------------
+#? SLOW AND FAST APPROCH
+# ----------------------------------------------
+
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution(object):
+    def removeNthFromEnd(self, head, n):
+        slow = head
+        fast = head
+
+        # Step 1: Move fast n steps ahead
+        for i in range(n):
+            fast = fast.next
+
+        # Step 2: If fast becomes None, remove head
+        if fast is None :
+            head = head.next
+            return head
+
+        # Step 3: Move both pointers together
+        while fast.next :
+            slow = slow.next
+            fast = fast.next
+
+        # Step 4: Delete the required node
+        slow.next = slow.next.next
+
+        return head
+    
+    
 '''
 Remove Nth Node From End of List
 
