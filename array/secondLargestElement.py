@@ -2,11 +2,15 @@ class Solution:
     def secondLargestElement(self, nums):
         large = nums[0] 
         second = -1
+        
+        if len(nums) < 2:
+            return -1
+        
         for i in range (1,len(nums)):
             if nums[i]>large:
                 second = large
                 large = nums[i]
-            elif nums[i] > second and nums[i] != large:
+            elif nums[i] > second and nums[i] < large:
                 second = nums[i]
         return second
     
