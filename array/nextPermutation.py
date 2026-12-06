@@ -1,27 +1,52 @@
+
 class Solution(object):
     def nextPermutation(self, nums):
         n = len(nums)
 
+        # Step 1: Find the breakpoint from right to left
         i = n - 2
+
         while i >= 0 and nums[i] >= nums[i+1]:
             i -= 1
 
+        # Step 2: Find the smallest number greater than breakpoint
         j = n - 1
+
         if i >= 0:
-            while nums[j] <= nums[i]:
+            while nums[i] >= nums[j]:
                 j -= 1
+
+            # Swap breakpoint with the next greater number
             nums[i], nums[j] = nums[j], nums[i]
 
+        # Step 3: Reverse the suffix to get the smallest arrangement
         left = i + 1
         right = n - 1
+
         while left < right:
             nums[left], nums[right] = nums[right], nums[left]
             left += 1
             right -= 1
+
         return nums
+
 s = Solution()
 print(s.nextPermutation(nums = [1,2,3,6,5,4]))
 '''
+
+## Given an array of integers, rearrange it into the next lexicographically greater permutation.
+- If a greater permutation exists, modify the array to form the next smallest greater permutation.
+- If the array is already in descending order (the largest permutation), rearrange it into ascending order (the smallest permutation).
+- Modify the array in-place.
+
+
+## Logic 
+1. Traverse the array from right to left and find the first index i where nums[i] < nums[i+1]. This is called the breakpoint. using nums[i] >= nums[i+1]
+2. If a breakpoint is found, traverse from the right side and find the first element greater than nums[i]. using nums[i] >= nums[j]
+3. Swap nums[i] with that element to make the permutation slightly greater.
+4. Reverse the elements after index i to arrange the remaining elements in ascending order. This gives the smallest possible next permutation.
+5. If no breakpoint is found (i == -1), reverse the entire array to get the smallest permutation.
+
 1. Find break point (i) i = n - 2 
 for break point check i >= 0 and nums[i] >= nums[i+1] if this is true then i-- and  if condition false then we got the breakpoint
 2. If exists → find next greater (j) and swap j = n - 1
