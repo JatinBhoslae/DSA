@@ -17,8 +17,8 @@ class Solution(object):
                     count += 1
                     current += 1
 
-            if count > max_count:
-                max_count = count
+                if count > max_count:
+                    max_count = count
 
         return max_count
 
@@ -29,6 +29,27 @@ print(s.longestConsecutive(nums = [100, 4, 200, 1, 3, 2]))
 # Return the length of the longest sequence of consecutive integers. The integers in this sequence can appear in any order.
 
 '''
+Given an unsorted array of integers, find the length of the longest consecutive sequence.
+- The numbers must be consecutive.
+- Their original order in the array does not matter.
+- Duplicate numbers should be counted only once.
+- The solution should run in O(n) average time.
+Example:
+Input:  [100, 4, 200, 1, 3, 2]Output: 4
+Explanation: The longest consecutive sequence is [1, 2, 3, 4], and its length is 4.
+
+
+## Logic / Approach
+1. Convert the given array into a set to remove duplicates and allow fast lookups.
+2. Traverse each number in the set.
+3. Check whether i - 1 exists in the set.
+4. If it exists, skip the number because it is ""not the start of a sequence.""
+5. If it does not exist, consider ""i as the starting number"" and initialize count = 1.
+6. Use a while loop to check whether the next consecutive number (current + 1) exists.
+7. If it exists, increment count and current.
+8. After counting the complete sequence, update max_count if the current count is greater.
+9. Return max_count.
+
 Example 1
 Input: nums = [100, 4, 200, 1, 3, 2]
 Output: 4
