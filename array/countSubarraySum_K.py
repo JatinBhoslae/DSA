@@ -65,3 +65,32 @@ Input: nums = [1,2,3], k = 3
 Output: 2
 
 '''
+
+## By using XOR
+
+
+class Solution:
+    def subarraysWithXorK(self, nums, k):
+        # Store prefix XOR and its frequency
+        mp = {0: 1}
+
+        prefix_xor = 0
+        count = 0
+
+        # Traverse the array
+        for i in range(len(nums)):
+
+            # Calculate current prefix XOR
+            prefix_xor ^= nums[i]
+
+            # Check if required prefix XOR exists
+            if prefix_xor ^ k in mp:
+                count += mp[prefix_xor ^ k]
+
+            # Update frequency of current prefix XOR
+            if prefix_xor in mp:
+                mp[prefix_xor] += 1
+            else:
+                mp[prefix_xor] = 1
+
+        return count
