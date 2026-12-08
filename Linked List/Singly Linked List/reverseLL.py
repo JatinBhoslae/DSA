@@ -45,3 +45,20 @@ Example 3:
 Input: head = []
 Output: []
 '''
+
+
+class Solution:
+    def reverseList(self, head):
+
+        # Base condition
+        if head is None or head.next is None:
+            return head
+
+        # Recursive call
+        newHead = self.reverseList(head.next)
+
+        # Reverse the link
+        head.next.next = head
+        head.next = None
+
+        return newHead
