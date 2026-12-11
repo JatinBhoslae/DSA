@@ -160,3 +160,21 @@ We use Merge Sort, which follows the Divide and Conquer technique.
 
 7. Return SortedLL.next because SortedLL is only a dummy starting node.
 '''
+
+
+class Solution:
+    def sortList(self, head):
+        if not head:
+            return None
+        def get_vals(node):
+            values = []
+            while node:
+                values.append(node.val)
+                node = node.next
+            return values
+        sorted_vals = sorted(get_vals(head))
+        curr = head
+        for val in sorted_vals:
+            curr.val = val
+            curr = curr.next
+        return head
