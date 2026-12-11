@@ -1,26 +1,65 @@
+
 class Solution(object):
+
     def rotateString(self, s, goal):
         """
         :type s: str
         :type goal: str
         :rtype: bool
         """
-        for i in range(len(s)):     # This for loop for the number of rotation, len(s) times rotation will occur 
-            temp = s[i:] + s[:i]    # Actual rotation logic
-            # Here temp extra keyword is used to don't change existing s sting , if s will change then it affect the further roation
-            if temp == goal:    # After every roration it check it matching with goal
+
+        # If both strings have different lengths,
+        # rotation is not possible.
+        if len(s) != len(goal):
+            return False
+
+        # Try every possible rotation.
+        for i in range(len(s)):
+
+            # Rotate the string by moving the first i characters to the end.
+            temp = s[i:] + s[:i]
+
+            # Check whether the rotated string matches goal.
+            if temp == goal:
                 return True
 
-        return False    # If after all roation string temp is not get matched with goal then it return false
-    
-# They want you to check whether goal can be formed by rotating string s any number of times. 
-# If any rotation of s equals goal, return True; otherwise return False.
+        # If no rotation matches goal, return False.
+        return False
 
-# Approch
-# 1.Use for loop for do all possible number times of ration
-# 2.Use extra temp variable to save result which occure after raotion
-# 3.check temp is maching with goal or nor if yes return True
-# 4.At last after all possible rotaion and still string is not matching with goal then return False
+
+# ---------------- INPUT ----------------
+
+s = input("Enter first string: ")
+goal = input("Enter goal string: ")
+
+# Call the function.
+result = Solution().rotateString(s, goal)
+
+# Print the result.
+print(result)
+
+'''
+Given two strings s and goal, check whether goal can be obtained by rotating string s.
+A rotation means moving some characters from the beginning of the string to its end while maintaining their original order.
+
+## Logic / Approach
+
+1. First, check whether both strings have equal lengths. If not, return False.
+
+2. Use a loop from 0 to len(s)-1 to try every possible rotation.
+
+3. Use slicing to rotate the string.
+4. s[i:] takes characters from index i to the end.
+5. s[:i] takes characters from the beginning up to index i-1.
+6. Join both parts to create the rotated string.
+
+7. Compare the rotated string with goal.
+8. If they match, return True. Otherwise, after checking all rotations, return False.
+
+Important code line
+# temp = s[i:] + s[:i]
+
+'''
 
 '''
 Rotate String
@@ -37,4 +76,30 @@ Output: true
 Example 2:
 Input: s = "abcde", goal = "abced"
 Output: false
+'''
+
+class Solution(object):
+
+    def rotateString(self, s, goal):
+        # Both strings must have equal lengths.
+        # Check whether goal exists inside s + s.
+        return len(s) == len(goal) and goal in s + s
+
+'''
+Logic / Approach
+We use string concatenation to avoid checking every rotation individually.
+
+Step 1: Check lengths
+len(s) == len(goal)
+Both strings must have the same length because rotation doesn't change the number of characters.
+
+Step 2: Concatenate the string with itself
+s + s
+Example:
+s = "abcde"
+s + s = "abcdeabcde"
+
+Step 3: Check whether goal exists
+goal in s + s
+All possible rotations of s will appear as substrings inside s + s.
 '''
