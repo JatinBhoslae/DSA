@@ -1,32 +1,78 @@
+
 class Solution(object):
+
     def longestCommonPrefix(self, strs):
         """
         :type strs: List[str]
         :rtype: str
         """
-        prefix = strs[0]    # first string as the reference string
-        minimum = min(len(s) for s in strs) # This finds the length of the shortest string
-        # And till length of the shortest string loop will run
-        # Because the common prefix cannot be longer than the shortest string
-            
-        for i in range(minimum):    # This checks each character position one by one in a string.
-            for j in range(1,len(strs)):       # This checks all strings except the first one, Because the first string is already stored in prefix
-                if prefix[i] != strs[j][i]:    # Now 1st character of prefix is check first character of every string
-                    return prefix[:i]          # As soon as character is not matched with prefix[i] then it returns prefix till last time matched with all strings
-    # If char is get matched with every string then it now check next char and this will coninue till length of minimun string
 
-        return prefix[0:minimum]    # At end it return minumum length string means string is matched will all character of minimum length string
+        # If the list is empty, return an empty string.
+        if not strs:
+            return ""
+
+        # Take the first string as the initial prefix.
+        prefix = strs[0]
+
+        # Find the length of the shortest string.
+        min_length = min(len(s) for s in strs)
+
+        # Compare characters position by position.
+        for i in range(min_length):
+
+            # Start from the second string.
+            for j in range(1, len(strs)):
+
+                # If characters don't match, return the prefix before i.
+                if prefix[i] != strs[j][i]:
+                    return prefix[:i]
+
+        # If all characters match, return the prefix up to min_length.
+        return prefix[:min_length]
+
+
+# ---------------- INPUT ----------------
+
+# Take the number of strings.
+n = int(input("Enter number of strings: "))
+
+# Take the strings as input.
+strs = input("Enter strings separated by space: ").split()
+
+# Call the function.
+result = Solution().longestCommonPrefix(strs)
+
+# Print the result.
+print("Longest Common Prefix:", result)
+
     
-# They want you to find the longest starting part (prefix) that is common to all strings in the given array. 
-# If no characters are common, return an empty string "".
+'''
+Given an array of strings, find the longest common prefix shared by all strings.
 
-# Approch
-# 1.Store 1st string in variable from the strs array
-# 2.Use nested for loop , Outer for travesed each character in a string --> outer loop will run till minimum lenght of string present in the array
-# 3.Inner will use for travsed to string in a array --> inner loop will run from 1 to number of string present in the array -->starts from 1 cz we already store 1st element in the prefix variable
-# 4.Now first checked 0th positon (first element) string with all string of 0th position character if matched will all string then it check for 1st char then 2nd char so on..
-# 5.If char get unmathced with any string then it return prefix till last position when it match with all string positon char as prefix[:i] --> exclude i
-# 6.At last return prefix[:i] means, its completly matched with minimum lenght of string
+If there is no common prefix, return an empty string.
+
+Example:
+strs = ["flower", "flow", "flight"]
+    - flower starts with fl
+    - flow starts with fl
+    - flight starts with fl
+Therefore, the answer is "fl".
+
+## Logic / Approach
+
+1. Check whether the input list is empty. If yes, return "".
+
+2. Take the first string as the reference prefix.
+
+3. Find the length of the shortest string because a common prefix cannot be longer than it.
+
+4. Use the outer loop to compare characters at each index.
+5. Use the inner loop to compare that character with the same index in every other string.
+
+6. If any character doesn't match, return the substring before that index.
+
+7. If all characters match, return the prefix up to min_length.
+'''
 
 '''
 Longest Common Prefix
