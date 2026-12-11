@@ -1,4 +1,3 @@
-
 class Solution(object):
     def isPalindrome(self, s):
         # Initialize two pointers
@@ -81,3 +80,15 @@ True
 4. Why do we check left < right everywhere?
 This condition is important because it ensures that the two pointers do not cross each other.
 '''
+
+
+class Solution(object):
+    def isPalindrome(self, s):
+        new_str = ""
+
+        for char in s:
+            if char.isalnum():
+                new_str += char.lower()
+
+        if new_str == new_str[::-1]:
+            return True
