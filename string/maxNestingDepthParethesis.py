@@ -1,18 +1,44 @@
+
 class Solution(object):
     def maxDepth(self, s):
         """
         :type s: str
         :rtype: int
         """
+
+        # Tracks the current nesting depth
         result = 0
+
+        # Stores the maximum depth encountered so far
         max_result = 0
-        for i in range(len(s)):
-            if s[i] == "(":
+
+        # Traverse every character in the string
+        for i in s:
+
+            # Opening parenthesis increases the current depth
+            if i == "(":
                 result += 1
+
+                # Update maximum depth if current depth is greater
                 max_result = max(result, max_result)
-            if s[i] == ")":
+
+            # Closing parenthesis decreases the current depth
+            if i == ")":
                 result -= 1
+
+        # Return the maximum nesting depth
         return max_result
+
+
+# Take input from the user
+s = input("Enter a parentheses string: ")
+
+# Create an object of Solution class
+obj = Solution()
+
+# Call the function and print the result
+print("Maximum Nesting Depth:", obj.maxDepth(s))
+
             
 # Find the maximum nesting depth of parentheses in the string — 
 # the maximum number of opening parentheses ( active before their matching ).
