@@ -21,15 +21,34 @@ number = input("Enter a Roman number : ").upper()
 digit =  roman_to_int(number)
 print(digit)
 
+# Take input from the user
+s = input("Enter a Roman numeral: ")
+
+# Create an object of Solution class
+obj = Solution()
+
+# Call the function and print the result
+print("Integer value:", obj.romanToInt(s))
+
 # The goal is to convert the Roman numeral into an integer.
 
-# Approch
-# 1.Make dict for roman to number map
-# 2.Use Total memory for result and run loop till length of the string
-# 3.Now first check curr char value is less than or not with next char value if yes deduct total value from the next char value and then check i+1 is less than len(s)
-# 4.i+1 < len(s) it will sure this is last char or not in string 
-# 5.If curr char value is not less than next char value then simly add next char in total
+'''
+## Logic / Approach
 
+1. Create a dictionary roman_map to store each Roman character and its corresponding integer value.
+2. Initialize total = 0 to maintain the final converted number.
+
+3. Traverse the string using range(len(s)). We use indexes because we need to compare the current character with the next character.
+4. Check whether the next character exists using i + 1 < len(s). This prevents an index-out-of-range error.
+
+5. If the current character's value is smaller than the next character's value, subtract the current value from total.
+    #! total -= roman_map[s[i]]
+6. Otherwise, add the current character's value to total.
+    #! total += roman_map[s[i]]
+
+7. Continue until all characters are processed, then return total.
+
+'''
 '''
 Roman to Integer
 
