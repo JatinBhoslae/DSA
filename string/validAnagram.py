@@ -1,27 +1,91 @@
 # Uses only one dict
+
 class Solution(object):
     def isAnagram(self, s, t):
-        if len(s) != len(t):        # Different lengths mean they cannot be anagrams
+
+        # If lengths are different, they cannot be anagrams
+        if len(s) != len(t):
             return False
 
-        freq = {}                   # Store the frequency of each character in s
+        # Dictionary to store character frequencies
+        dict1 = {}
 
-        for char in s:              # Count characters in s
-            freq[char] = freq.get(char, 0) + 1
+        # Count frequency of each character in string s
+        for i in s:
+            if i in dict1:
+                dict1[i] += 1
+            else:
+                dict1[i] = 1
+            
+            # Instead of above if-else we can write this single line 
+            # dict1[i] = dict1.get(i, 0) + 1
 
-        for char in t:              # Check characters in t
-            if char not in freq:    # Character does not exist in s
-                return False        # It means in t string some or any char is not present but that present in s string
+        # Decrease frequency using characters from string t
+        for i in t:
 
-            freq[char] -= 1         # Match one occurrence of this character, then reduce the value by 1
-                                    # At the end for anagram in freq dict all the value of char must 0, get cancel with each other
-
-            if freq[char] < 0:      # t contains this character more times than s
+            # If character is not present in dictionary,
+            # strings cannot be anagrams
+            if i not in dict1:
                 return False
 
-        # Both strings contain the same characters
-        # with the same frequencies
-        return True
+            # Decrease the frequency of the character
+            dict1[i] -= 1
+
+        # Check whether all character frequencies are zero
+        return all(value == 0 for value in dict1.values())
+
+
+# Taking input
+s = input("Enter first string: ")
+t = input("Enter second string: ")
+
+# Create object and call function
+obj = Solution()
+result = obj.isAnagram(s, t)
+
+# Print result
+print(result)
+
+'''
+Given two strings s and t, determine whether t is an anagram of s.
+
+Two strings are anagrams if:
+- Both contain exactly the same characters.
+- Each character has the same frequency.
+- The order of characters can be different.
+
+Example 1:
+Input: s = "anagram' , t = "nagaram"
+Output: True
+
+Example 2:
+Input: s = "rat" , t = "car"
+Output: False
+
+## Logic / Approach - #! We use a Dictionary (Hash Map) - Frequency Counting Approach.
+
+1. First, compare the lengths of both strings. If they differ, return False.
+
+2. Create an empty dictionary to store character frequencies.
+
+3. Traverse string s and count the frequency of each character.
+
+4. Traverse string t and check whether each character exists in the dictionary.
+5. If a character doesn't exist, return False.
+6. If it exists, decrease its frequency by 1.
+
+7. Finally, use all() to check whether every frequency is zero.
+
+8. If all frequencies are zero, return True; otherwise, return False.
+
+Important code lines:
+    # dict1[i] += 1         --> Increases the frequency when a character is already present.
+
+    # dict1[i] -= 1         --> Decreases the frequency when the character appears in the second string.
+
+    # return all(value == 0 for value in dict1.values())        --> Checks whether all character frequencies have become zero.
+'''
+
 
 # Approch
 # 1.First compare the length of s and t. If they are different, they cannot be anagrams.
