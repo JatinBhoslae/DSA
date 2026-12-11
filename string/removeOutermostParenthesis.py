@@ -18,6 +18,15 @@ class Solution(object):
 
         return "".join(result)
 
+# Take input from the user
+s = input("Enter a parentheses string: ")
+
+# Create an object of Solution class
+obj = Solution()
+
+# Call the function and print the result
+print("After removing outer parentheses:", obj.removeOuterParentheses(s))
+
 # Approch
 # 1.First start with result array to store ans and balance variable to count parenthesis where "(" -> +1 and ")" -> -1
 # 2.Use for loop to itrate from left to right
