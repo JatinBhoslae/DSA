@@ -1,60 +1,76 @@
+
 class Solution(object):
     def frequencySort(self, s):
-        """
-        :type s: str
-        :rtype: str
-        """
-        freq = {}
+
+        # Dictionary to store character frequencies
+        dict1 = {}
+
+        # Store the final sorted string
         result = ""
-        for char in s:
-            freq[char] = freq.get(char, 0) + 1
-        
-        
-        sorted_freq =sorted(freq, key = freq.get, reverse = True)
 
-        for char in sorted_freq:
-            result += char * freq[char]
-        
-        return result
-
-
-class Solution(object):
-    def frequencySort(self, s):
-        """
-        :type s: str
-        :rtype: str
-        """
-        mp = {}                 # Stores each character and its frequency
-        result = ""             # Stores the final result
-
-        for char in s:          # Traverse through every character in the string
-            if char in mp:      # Check whether the character already exists in the dictionary
-                mp[char] += 1   # If it exists, increase its frequency by 1      
+        # Count frequency of each character
+        for i in s:
+            if i in dict1:
+                dict1[i] += 1
             else:
-                mp[char] = 1    # If it does not exist, add it with an initial frequency of 1
-
-        def get_frequency(item):# # This function returns the frequency of one dictionary item
-            return item[1]
-
-        # mp.items() returns key-value pairs:
-        # ('a', 3), ('b', 1), ('c', 2)
-
-        # key=get_frequency tells sorted() to sort according to
-        # the value returned by get_frequency()
-
-        # For each item:
-        # item[0] → character
-        # item[1] → frequency
-
-        # reverse=True sorts from highest frequency to lowest frequency
+                dict1[i] = 1
         
-        sorted_mp = sorted(mp.items(), key=get_frequency, reverse=True)
+        # we can replce if-else by using this single line
+        # dict1[i] = dict1.get(i, 0) + 1
 
-        for char, count in sorted_mp:       # Traverse through each (character, frequency) pair
-            result += char * count          # Repeat the character according to its frequency
-                                            # and add it to the final result
+        # Sort characters based on frequency (highest first)
+        sorted_dict = sorted(dict1, key=dict1.get, reverse=True)
+
+        # Repeat each character according to its frequency
+        for i in sorted_dict:
+            result += i * dict1[i]
+
         return result
+
+
+# Taking input
+s = input("Enter a string: ")
+
+# Call the function
+obj = Solution()
+print(obj.frequencySort(s))
+
+##---------------------------------------------------------------------------------------##
 
 # The problem asks you to rearrange the characters of a string so that characters with higher frequencies appear first. 
 # First, count how many times each character appears using a dictionary. 
 # Then, sort the character-frequency pairs in descending order of frequency and build the result by repeating each character according to its count
+
+'''
+Given a string s, sort its characters in decreasing order based on their frequency.
+Characters with higher frequencies must appear before characters with lower frequencies.
+
+Example:
+Input: s= "tree"
+
+Output: "eetr"
+
+Explanation:
+- e appears 2 times.
+- t appears 1 time.
+- r appears 1 time.
+So e comes first.
+
+## Logic / Approach - #! Use Dict to count freq and then sort it and reassign to result acc to its freq
+
+1. Create a dictionary to count the frequency of every character.
+    1.1 and delacre one variable to store result 
+
+2. Traverse string s and count the frequency of each character.
+
+3. Use sorted() on the dictionary keys.
+4. Use key=dict1.get to sort based on character frequencies.
+5. Use reverse=True to arrange frequencies from highest to lowest.
+    and final store in dew dict
+    ##! sorted_dict = sorted(dict1, key = dict1.get, reverse = True)
+
+5. Traverse the sorted characters.
+6. Multiply each character by its frequency and append it to the result.
+
+7. Return the final string.
+'''
