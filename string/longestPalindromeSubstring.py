@@ -49,6 +49,15 @@ class Solution(object):
         # Return the longest palindrome found
         return longest
 
+# Take input from the user
+s = input("Enter a string: ")
+
+# Create an object of Solution class
+obj = Solution()
+
+# Call the function and display the result
+print("Longest Palindromic Substring:", obj.longestPalindrome(s))
+
 # They want you to find the longest contiguous substring that is a palindrome—a string that reads the same forward and backward.
 # For example, in "babad", both "bab" and "aba" are palindromes, and the answer can be either one.
 # The approach is to treat each character or gap between characters as a center, 
@@ -62,6 +71,36 @@ class Solution(object):
 # 5. For odd treat left and right equal and for right left as current char and right as current + 1
 # 5. Compare each palindrome with `longest` and update if it is longer.
 # 6. Return `longest` after checking all possible centers.
+
+'''
+## Logic / Approach - Expand Around Center
+
+1. First, create an empty string longest to store the longest palindrome found so far.
+
+2. Create a helper function expand(left, right) that takes two pointers. These pointers represent the possible center of a palindrome.
+
+3. Check three conditions inside the while loop:
+    - left >= 0: Left pointer must stay within the string.
+    - right < len(s): Right pointer must stay within the string.
+    - s[left] == s[right]: Both characters must match.
+4. If all three conditions are true, move the pointers outwards:
+    - Decrease left by 1.
+    - Increase right by 1.
+    left -= 1
+    right += 1
+
+5. When the loop stops, the pointers have moved outside the valid palindrome. So return the actual palindrome using s[left + 1:right].
+
+6. Now iterate through every index of the string because every index can be a possible palindrome center.
+7. For every index, check two cases:
+    - Odd-length palindrome: Both pointers start at the same index using expand(i, i).
+    - Even-length palindrome: Pointers start at adjacent indexes using expand(i, i + 1).
+    
+8. Compare the length of the odd palindrome with longest. If it is longer, update longest.
+9. Do the same comparison for the even palindrome.
+
+10. After checking all possible centers, return longest, which contains the longest palindromic substring.
+'''
 
 '''
 Longest Palindromic Substring
