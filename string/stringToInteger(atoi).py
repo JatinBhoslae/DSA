@@ -11,11 +11,13 @@ class Solution(object):
         while i < len(s) and s[i] == " ":   # It check first i is less than and then check s[i] is blank , if yes then inc i --> Main aim is to ignore leading spaces
             i += 1
         
-        if i < len(s) and (s[i] == "-" or s[i] == "+"): # Now again it first check i is less than s and then check s[i] is "+" or  "-"
-            if s[i] == "-": # again check s[i] = "_"
+        if i < len(s) : # Now again it first check i is less than s 
+            if s[i] == "-": # check s[i] = "_"
                 sign = -1 # Yes then change sign to -1
-            i += 1  
-            # for the inputs like '+-42" or '-+42' we are checking '+' or '-' in one condition
+                i += 1  
+            elif s[i] == "+":   # check s[i] = "+"
+                i += 1  
+
             # so this condition runs only for any one operator
         
         while i < len(s) and s[i].isdigit():    # It also check i is less than s and then checks s[i] is digit or not if yes then it enter in loop
@@ -31,13 +33,65 @@ class Solution(object):
             return 2**31 - 1
         
         return result
-    
-# They want you to convert a string into a 32-bit signed integer by ignoring leading spaces, 
-# handling at most one optional + or - sign, reading consecutive digits, and stopping at the first non-digit character. 
-# If the result exceeds the 32-bit range, clamp it to the allowed minimum or maximum.
 
-# Approch
-# 1.
+# Take input from the user
+s = input("Enter a string: ")
+
+# Create an object of Solution class
+obj = Solution()
+
+# Call the function and print the result
+print("Converted integer:", obj.myAtoi(s))
+
+'''
+Convert a given string into an integer while following these rules:
+1. Ignore leading whitespaces.
+2. Identify an optional + or - sign.
+3. Read consecutive digits and convert them into an integer.
+4. Stop when a non-digit character appears.
+5. If no digit is found, return 0.
+6. Keep the result within the 32-bit signed integer range.
+Examples:
+Input	        Output
+"42"	        42
+" -042"	        -42
+"1337c0d3"	    1337
+"0-1"	        0
+"words and 987"	0
+"91283472332"	2147483647
+
+## Logic / Approach
+
+1. Initialize result = 0 to store the converted number.
+2. Initialize sign = 1 because the number is positive by default.
+3. Initialize i = 0 to track the current index of the string.
+
+4. Skip all leading spaces by checking s[i] == " ". Increment i until a non-space character is found. using while loop
+    - Also check i < len(s)
+
+5. Check whether the current character is a sign: first check i < len(s) using if then check inner condition
+    - If it is -, change sign to -1.
+    - If it is +, keep sign as 1.
+    - Move i forward after processing the sign.
+
+6. Start reading digits using a while loop. Continue as long as the index is valid and the current character is a digit.
+    #!while i < len(s) and s[i].isdigit():
+
+7. Convert each digit into an integer and build the number using:
+    #!result = result * 10 + int(s[i])
+    Here, multiplying by 10 shifts the existing number one decimal place to the left, and adding the new digit builds the next part of the number.
+
+8. Increment i after processing each digit.
+
+9. Once the digit-reading loop stops, multiply result by sign to make the number positive or negative.
+
+10. Check whether the result exceeds the 32-bit integer range:
+    - Minimum: if result < -2**31       return -2**31
+    - Maximum: if result > 2**31 - 1    return 2**31 - 1 
+    
+11. Finally, return the converted integer.
+'''
+
 
 '''
 String to Integer (atoi)
