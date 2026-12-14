@@ -16,9 +16,7 @@ class Solution(object):
             else:
                 dict1[s[i]] = 1
             # dict1[s[i]] = dict1.get(s[i], 0) + 1
-            
-            max_freq = max(max_freq, dict1[s[i]])
-            
+                        
             # Calculate minimum replacements required
             # Window length - highest character frequency
             # If replacements exceed k, shrink the window
@@ -102,6 +100,7 @@ class Solution(object):
                 dict1[s[i]] += 1
             else:
                 dict1[s[i]] = 1
+            # dict1[s[i]] = dict1.get(s[i], 0) + 1
 
             # Track the highest frequency encountered so far.
             max_freq = max(max_freq, dict1[s[i]])
