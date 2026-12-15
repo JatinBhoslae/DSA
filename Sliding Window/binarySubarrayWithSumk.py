@@ -138,3 +138,37 @@ Works with negative numbers?	        No	            Yes
 Requires binary/non-negative array?	    Yes	            No
 
 '''
+
+class Solution(object):
+    def numberOfSubarrays(self, nums, k):
+
+        # Stores the frequency of each prefix odd count.
+        # Initially, zero odd numbers have occurred once.
+        freq = {0: 1}
+
+        odd_count = 0
+        count = 0
+
+        for num in nums:
+
+            # If the current number is odd, increase the prefix count.
+            if num % 2 == 1:
+                odd_count += 1
+
+            # We need a previous prefix with (odd_count - k) odd numbers.
+            # The difference between current and previous prefix
+            # gives exactly k odd numbers in the subarray.
+            count += freq.get(odd_count - k, 0)
+
+            # Store the frequency of the current prefix odd count.
+            freq[odd_count] = freq.get(odd_count, 0) + 1
+
+        return count
+
+
+# Input
+nums = list(map(int, input().split()))
+k = int(input())
+
+obj = Solution()
+print(obj.numberOfSubarrays(nums, k))
