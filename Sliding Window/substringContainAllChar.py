@@ -105,7 +105,7 @@ Remember: A substring can contain repeated characters. It only needs at least on
 9. Return the final count.
 '''
 
-
+#---------------Using Last Seen Index Approch-------------------------#
 class Solution(object):
     def numberOfSubstrings(self, s):
         # Store the last seen index of each character.
@@ -148,4 +148,55 @@ Logic / Approach
 6. If all three characters have appeared, every substring ending at the current index and starting from index 0 through that minimum index will contain all three characters.
 7. Therefore, add min(last_a, last_b, last_c) + 1 to the answer.
 
+'''
+
+#---------------Using Last Seen Index Approch-------------------------#
+#---------------But Without Using Hashmap-------------------------#
+
+class Solution(object):
+    def numberOfSubstrings(self, s):
+        # Store the last seen index of each character.
+        a = -1
+        b = -1
+        c = -1
+
+        count = 0
+
+        for i in range(len(s)):
+
+            # Update the last seen index of the current character.
+            if s[i] == 'a':
+                a = i
+            elif s[i] == 'b':
+                b = i
+            else:
+                c = i
+
+            # Find the earliest last-seen index.
+            # Every starting position from 0 to this index
+            # creates a valid substring ending at i.
+            count += min(a, b, c) + 1
+
+        return count
+
+
+# Input
+s = input("Enter a string: ")
+
+obj = Solution()
+print(obj.numberOfSubstrings(s))
+
+'''
+It uses Last seen index
+so when all a,b,c are visible at that value of a,b,c wll change 
+let suppose a = 0, b = 1, c = 2
+now we cal count as min(a, b, c) + 1 that's become O + 1 = 1
+
+means changing value from -1 to any index shwoing that that charcter is appered 
+
+now consider a = 2, b = 3, c = 4
+now count = min(a, b, c) + 1 i.e. 3
+so why we add 3 in count ---> 
+cz, if index 2,3,4 is valid subarray then if we add privous index in this string then also become valid  string 
+i.e. we adding n count min + 1 
 '''
