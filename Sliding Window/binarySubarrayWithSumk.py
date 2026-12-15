@@ -93,6 +93,14 @@ Output: 15
 8. Finally, subtract the count of subarrays with sum at most goal - 1 from the count with sum at most goal.
 '''
 
+# This is the main mathematical trick.
+
+# For example, if goal = 2:
+# - subarray(nums, 2) counts sums of 0, 1 and 2.
+# - subarray(nums, 1) counts sums of 0 and 1.
+# Subtracting removes all sums smaller than 2.
+
+# Only subarrays with sum exactly 2 remain.
 
 class Solution(object):
     def numSubarraysWithSum(self, nums, goal):
