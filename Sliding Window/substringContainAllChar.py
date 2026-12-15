@@ -104,3 +104,48 @@ Remember: A substring can contain repeated characters. It only needs at least on
 
 9. Return the final count.
 '''
+
+
+class Solution(object):
+    def numberOfSubstrings(self, s):
+        # Store the last seen index of each character.
+        # -1 means that the character has not appeared yet.
+        last = {'a': -1, 'b': -1, 'c': -1}
+
+        count = 0
+
+        # Traverse the string from left to right.
+        for i in range(len(s)):
+
+            # Update the last seen index of the current character.
+            last[s[i]] = i
+
+            # Find the earliest last-seen position among a, b, and c.
+            # If all three have appeared, this value will be >= 0.
+            min_index = min(last['a'], last['b'], last['c'])
+
+            # Count all valid substrings ending at index i.
+            # Every starting index from 0 to min_index is valid.
+            count += min_index + 1
+
+        return count
+
+
+# Input
+s = input("Enter a string: ")
+
+obj = Solution()
+print(obj.numberOfSubstrings(s))
+
+'''
+Last Seen Index approach
+Logic / Approach
+1. Maintain three variables to store the last seen index of a, b, and c.
+2. Initially, set all three to -1 because none of the characters has appeared.
+3. Traverse the string using a single loop.
+4. Whenever you encounter a character, update its last seen index.
+5. Check the minimum of the three last seen indices.
+6. If all three characters have appeared, every substring ending at the current index and starting from index 0 through that minimum index will contain all three characters.
+7. Therefore, add min(last_a, last_b, last_c) + 1 to the answer.
+
+'''
