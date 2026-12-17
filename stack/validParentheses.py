@@ -27,6 +27,12 @@ class Solution(object):
         # If stack is empty, all brackets are matched
         return len(stack) == 0
 
+# Main program
+s = input()
+
+solution = Solution()
+print(solution.isValid(s))
+
 '''
 You are given a string s containing brackets: (), {}, and [].
 

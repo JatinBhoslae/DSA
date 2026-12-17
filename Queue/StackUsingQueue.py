@@ -58,17 +58,24 @@ class MyStack(object):
         return not self.queue
 
 
-# Example usage
-obj = MyStack()
+stack = MyStack()
 
-obj.push(10)
-obj.push(20)
-obj.push(30)
+n = int(input())
 
-print(obj.top())    # 30
-print(obj.pop())    # 30
-print(obj.top())    # 20
-print(obj.empty())  # False
+for i in range(n):
+    operation = input().split()
+
+    if operation[0] == "push":
+        stack.push(int(operation[1]))
+
+    elif operation[0] == "pop":
+        print(stack.pop())
+
+    elif operation[0] == "top":
+        print(stack.top())
+
+    elif operation[0] == "empty":
+        print(stack.empty())
 
 '''
 Implement a Stack using a Queue.

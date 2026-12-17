@@ -63,25 +63,25 @@ class MyQueue(object):
 
 # ---------------- INPUT / OUTPUT ----------------
 
-obj = MyQueue()
+# Main program
+queue = MyQueue()
 
-obj.push(10)
-obj.push(20)
-obj.push(30)
+n = int(input())
 
-print("Front element:", obj.peek())
+for i in range(n):
+    operation = input().split()
 
-print("Removed element:", obj.pop())
+    if operation[0] == "push":
+        queue.push(int(operation[1]))
 
-obj.push(40)
+    elif operation[0] == "pop":
+        print(queue.pop())
 
-print("Front element:", obj.peek())
+    elif operation[0] == "peek":
+        print(queue.peek())
 
-print("Removed element:", obj.pop())
-print("Removed element:", obj.pop())
-print("Removed element:", obj.pop())
-
-print("Is queue empty?", obj.empty())
+    elif operation[0] == "empty":
+        print(queue.empty())
 
 '''
 The question asks you to implement a Queue using only two stacks.

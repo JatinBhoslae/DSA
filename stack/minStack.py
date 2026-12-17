@@ -40,18 +40,24 @@ class MinStack(object):
         # The top of minStack always stores the current minimum.
         return self.minStack[-1]
 
-obj = MinStack()
+min_stack = MinStack()
 
-obj.push(-2)
-obj.push(0)
-obj.push(-3)
+n = int(input())
 
-print(obj.getMin())  # -3
+for i in range(n):
+    operation = input().split()
 
-obj.pop()
+    if operation[0] == "push":
+        min_stack.push(int(operation[1]))
 
-print(obj.top())     # 0
-print(obj.getMin())  # -2
+    elif operation[0] == "pop":
+        min_stack.pop()
+
+    elif operation[0] == "top":
+        print(min_stack.top())
+
+    elif operation[0] == "getMin":
+        print(min_stack.getMin())
 
 '''
 You have to design a stack that supports four operations:
