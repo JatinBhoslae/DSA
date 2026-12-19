@@ -20,8 +20,8 @@ class Solution:
         no_of_digits = len(str(n))
         while n > 0:
             m = n % 10 
-            amrstrong = amrstrong + m ** no_of_digits
-            n =n //10
+            amrstrong +=  m ** no_of_digits
+            n =n // 10
         return amrstrong == num 
 
 s = Solution()
