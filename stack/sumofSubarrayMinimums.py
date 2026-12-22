@@ -83,7 +83,7 @@ Output: 17
 
 ## Complete logic / approach
 
-Step 1: Find Next Smaller Element (NSE)
+Step 1: Find Next Smaller Element (NSE) -   equal element also acts as a boundary
 - Intialize array result with len(arr) and length is also len(arr) i.e. #! result = [len(arr)] * len(arr)
 - Traverse the array from left to right.
 - Maintain a stack of indices.
@@ -92,7 +92,7 @@ Step 1: Find Next Smaller Element (NSE)
 - Store the current index in the stack.
 - If no next smaller-or-equal element exists, its boundary remains n.
 
-Step 2: Find Previous Smaller Element (PSE)
+Step 2: Find Previous Smaller Element (PSE) -   we want a strictly smaller element on the left
 - Traverse the array from left to right.
 - Maintain another stack of indices.
 - Pop while the stack-top value is greater than or equal to the current value.
@@ -110,4 +110,12 @@ For every index i:
 - Apply modulo.
 
 Step 4: Return the total
+
+For equal elements:
+- PSE: Pop the equal element (>=). Ignore it because we want a strictly smaller element on the left.
+- NSE: Pop the equal element (>=) from the stack and assign its index as the next boundary. So an equal element also acts as a boundary.
+
+PSE	                        NSE
+Equal element is ignored	Equal element is considered a boundary
+Find strictly smaller   	Find smaller or equal
 '''
